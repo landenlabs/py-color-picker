@@ -66,11 +66,11 @@ from PyQt6.QtWidgets import (
 )
 
 
-from version import __version__
+VERSION = "v6.07.10"
 
 WHEEL_SIZE = 260
 SWATCH_SIZE = 260
-WINDOW_TITLE = f"Color Picker - v{__version__}   LanDen Labs (2026)"
+WINDOW_TITLE = f"Color Picker - {VERSION}   LanDen Labs (2026)"
 PICKING_TITLE = "Press escape to end picking"
 
 SETTINGS_ORG = "LanDenLabs"
@@ -945,9 +945,9 @@ class RecentColors(QFrame):
 
 
 def _build_date() -> str:
-    """Release/build date, derived from version.py's mtime -- set-version.bash
-    rewrites version.py on every release, so this tracks the last publish."""
-    target = Path(__file__).parent / "version.py"
+    """Release/build date, derived from this file's mtime -- set-version.bash
+    rewrites the VERSION line on every release, so this tracks the last publish."""
+    target = Path(__file__)
     try:
         return datetime.fromtimestamp(target.stat().st_mtime).strftime("%Y-%m-%d")
     except OSError:
@@ -1039,7 +1039,7 @@ class AboutDialog(QDialog):
         root.addLayout(header)
 
         desc = QLabel(
-            f"v{__version__}  —  Color picker with a color wheel, "
+            f"{VERSION}  —  Color picker with a color wheel, "
             "R/G/B/A sliders, hex entry, screen-pixel sampling, and a "
             "recent colors list."
         )
